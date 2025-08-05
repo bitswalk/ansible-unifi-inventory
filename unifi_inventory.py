@@ -100,6 +100,9 @@ class UnifiInventory:
             hostname = device.get('name') or device.get('mac')
             device_type = device.get('type', 'unknown')
 
+            if not hostname:
+                continue  # skip hosts with no valied name od mac
+
             # Add device-specific variables
             inventory['_meta']['hostvars'][hostname] = {
                 'mac_address': device.get('mac'),
@@ -122,6 +125,9 @@ class UnifiInventory:
         # Process clients
         for client in self.get_clients():
             hostname = client.get('ip')
+            if not hostname:
+                continue  # skip hosts with no valid IP
+
             is_wired = client.get('is_wired', False)
 
             # Add client-specific variables
